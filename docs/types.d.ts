@@ -1041,6 +1041,10 @@ export class ArchOrganizationInfo extends ArchBaseObject {
      */
     readonly virtualAgentSummarizationAvailable: boolean;
     /**
+     * Returns whether the organization supports output values in call agenticVirtualAgent action.
+     */
+    readonly botFlowsAgenticVirtualAgentOutputValuesAvailable: boolean;
+    /**
      * Returns whether large language model (AI) slots are available for use in bot and digital bot flows for this organization.
      */
     readonly botFlowsLLMPoweredSlot: boolean;
@@ -8141,6 +8145,13 @@ export class ArchActionSendRichLink extends ArchBaseActionWithOutputsSuccessFail
 }
 
 /**
+ * This callback function type is invoked by Architect Scripting where the callback function is passed an Architect
+ * Send Survey action instance such as {@link ArchActionSendSurvey#setSurveyFormByNameAsync}
+ * @param ArchActionSendSurvey - the Architect Send Survey action instance.
+ */
+declare type callbackArchActionSendSurvey = (ArchActionSendSurvey: ArchActionSendSurvey) => void | Promise<void>;
+
+/**
  * The Architect Scripting class for the Set Conversation Data action.
  * Instances of this action should be created by calling {@link ArchFactoryActions#addActionSetConversationData}
  * @param coreSetConversationDataActionViewModel - ( *Internal* ) an Architect core set conversation data action view model.
@@ -9474,6 +9485,9 @@ export class ArchAudioCase extends ArchBaseCoreObject {
     setAudioLiteralTTS(text: string): void;
 }
 
+/**
+ * @param coreActionViewModel - ( *Internal* ) an Architect core action view model.
+ */
 export class ArchBaseAction extends ArchBaseCoreObjectWithId {
     // constructor(coreActionViewModel: any);
     /**
@@ -9832,6 +9846,9 @@ export class ArchBaseActionCallBotFlow extends ArchBaseAction {
  */
 declare type callbackArchBaseActionDataAction = (ArchBaseActionDataAction: ArchBaseActionDataAction) => void;
 
+/**
+ * @param coreBaseIntegrationActionViewModel - ( *Internal* ) an Architect core call data action view model.
+ */
 export class ArchBaseActionDataAction extends ArchBaseActionWithOutputsSuccessFailureTimeout {
     // constructor(coreBaseIntegrationActionViewModel: any);
     /**
@@ -9972,6 +9989,9 @@ export class ArchBaseActionDialogflow extends ArchBaseActionBot {
     setDialogflowAgentByNameWithEnvironmentAsync(agentName: string, environmentName: string, projectId?: string, callbackFunction?: callbackArchBaseActionDialogflow, integrationName?: string): Promise<ArchBaseActionDialogflow>;
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object actions
+ */
 export class ArchBaseActionFindSystemObject extends ArchBaseActionWithOutputsFoundNotFound {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10065,6 +10085,9 @@ export class ArchBaseActionFindSystemObject extends ArchBaseActionWithOutputsFou
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object actions
+ */
 export class ArchBaseActionFindSystemObjectById extends ArchBaseActionFindSystemObject {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10168,6 +10191,9 @@ export class ArchBaseActionFindSystemObjectById extends ArchBaseActionFindSystem
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object action view model.
+ */
 export class ArchBaseActionFindSystemObjectByName extends ArchBaseActionFindSystemObject {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10271,6 +10297,9 @@ export class ArchBaseActionFindSystemObjectByName extends ArchBaseActionFindSyst
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object actions
+ */
 export class ArchBaseActionFindSystemObjects extends ArchBaseActionWithOutputsFoundNotFoundPartiallyFound {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10368,6 +10397,9 @@ export class ArchBaseActionFindSystemObjects extends ArchBaseActionWithOutputsFo
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object actions
+ */
 export class ArchBaseActionFindSystemObjectsById extends ArchBaseActionFindSystemObjects {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10475,6 +10507,9 @@ export class ArchBaseActionFindSystemObjectsById extends ArchBaseActionFindSyste
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFindSystemObjectActionViewModel - ( *Internal* ) an Architect core find system object action view model.
+ */
 export class ArchBaseActionFindSystemObjectsByName extends ArchBaseActionFindSystemObject {
     // constructor(coreFindSystemObjectActionViewModel: any);
     /**
@@ -10578,6 +10613,9 @@ export class ArchBaseActionFindSystemObjectsByName extends ArchBaseActionFindSys
     readonly outputs: ArchActionOutput[];
 }
 
+/**
+ * @param coreFlowOutcomeActionViewModel - ( *Internal* ) an Architect core flow outcome action view model.
+ */
 export class ArchBaseActionFlowOutcome extends ArchBaseAction {
     // constructor(coreFlowOutcomeActionViewModel: any);
     /**
@@ -10764,6 +10802,9 @@ export class ArchBaseActionFlowOutcome extends ArchBaseAction {
     traverse(callbackFunction: callbackTraverseInfo, traverseFilter?: ArchFilterObject): number;
 }
 
+/**
+ * @param coreBaseGetSecuredDataActionViewModel - ( *Internal* ) an Architect core base get secured data action view model.
+ */
 export class ArchBaseActionGetSecuredData extends ArchBaseActionWithOutputsSuccessFailure {
     // constructor(coreBaseGetSecuredDataActionViewModel: any);
     /**
@@ -10826,6 +10867,9 @@ export class ArchBaseActionLex extends ArchBaseActionBot {
     readonly intentSlots: ArchNamedValueList;
 }
 
+/**
+ * @param coreActionViewModel - ( *Internal* ) an Architect core action with NoInput NoMatch view model.
+ */
 export class ArchBaseActionNoInputNoMatch extends ArchBaseActionWithOutputs {
     // constructor(coreActionViewModel: any);
     /**
@@ -11101,6 +11145,9 @@ export class ArchBaseActionNoInputNoMatch extends ArchBaseActionWithOutputs {
  */
 declare type callbackArchBaseActionSchedule = (ArchBaseActionSchedule: ArchBaseActionSchedule) => void;
 
+/**
+ * @param coreBaseScheduleViewModel - ( *Internal* ) an Architect core schedule view model.
+ */
 export class ArchBaseActionSchedule extends ArchBaseActionWithOutputs {
     // constructor(coreBaseScheduleViewModel: any);
     /**
@@ -11361,6 +11408,9 @@ export class ArchBaseActionSchedule extends ArchBaseActionWithOutputs {
     traverse(callbackFunction: callbackTraverseInfo, traverseFilter?: ArchFilterObject): number;
 }
 
+/**
+ * @param coreBaseSetSecuredDataActionViewModel - ( *Internal* ) an Architect core base set secured data action view model.
+ */
 export class ArchBaseActionSetSecuredData extends ArchBaseActionWithOutputsSuccessFailure {
     // constructor(coreBaseSetSecuredDataActionViewModel: any);
     /**
@@ -11397,6 +11447,9 @@ export class ArchBaseActionSetSecuredData extends ArchBaseActionWithOutputsSucce
     readonly failureOutputs: ArchNamedValueList;
 }
 
+/**
+ * @param coreTransferActionViewModel - ( *Internal* ) an Architect core transfer action view model.
+ */
 export class ArchBaseActionTransfer extends ArchBaseActionWithOutputsFakeSuccessFailure {
     // constructor(coreTransferActionViewModel: any);
     /**
@@ -11429,6 +11482,9 @@ export class ArchBaseActionTransfer extends ArchBaseActionWithOutputsFakeSuccess
     readonly outputFailure: ArchActionOutput;
 }
 
+/**
+ * @param coreTransferActionViewModel - ( *Internal* ) an Architect core transfer action view model.
+ */
 export class ArchBaseActionTransferWithConnectTimeout extends ArchBaseActionTransfer {
     // constructor(coreTransferActionViewModel: any);
     /**
@@ -11990,6 +12046,9 @@ export class ArchBaseActionWithOutputsYesNo extends ArchBaseActionWithOutputs {
     readonly outputYes: ArchActionOutput;
 }
 
+/**
+ * @param coreDetectSilenceViewModel - ( *Internal* ) an Architect core BaseDetectSilence action view model.
+ */
 export class ArchBaseActionWithSilenceDetection extends ArchBaseActionWithOutputsSuccessTimeout {
     // constructor(coreDetectSilenceViewModel: BaseDetectSilenceActionViewModel);
     /**
@@ -13251,6 +13310,9 @@ export class ArchBaseMenu extends ArchBaseCoreObjectWithId {
     traverse(callbackFunction: callbackTraverseInfo, traverseFilter?: ArchFilterObject): number;
 }
 
+/**
+ * @param coreMenuChoiceViewModel - ( *Internal* ) an Architect core menu choice view model.
+ */
 export class ArchBaseMenuChoice extends ArchBaseMenu {
     // constructor(coreMenuChoiceViewModel: any);
     /**
@@ -14279,6 +14341,9 @@ export class ArchBaseValueWithAssignableProperties extends ArchBaseValueSingleto
     setLiteral(): void;
 }
 
+/**
+ * @param coreVariableViewModel - ( *Internal* ) an Architect core variable view model
+ */
 export class ArchBaseVariable extends ArchBaseCoreObjectWithId {
     // constructor(coreVariableViewModel: any);
     /**
@@ -14525,6 +14590,9 @@ export class ArchBaseVariable extends ArchBaseCoreObjectWithId {
     traverse(callbackFunction: callbackTraverseInfo, traverseFilter?: ArchFilterObject): number;
 }
 
+/**
+ * @param coreVariableViewModel - ( *Internal* ) an Architect core variable view model.
+ */
 export class ArchBaseVariableCollection extends ArchBaseVariable {
     // constructor(coreVariableViewModel: any);
     /**
@@ -14768,6 +14836,9 @@ export class ArchBaseVariableCollection extends ArchBaseVariable {
     traverse(callbackFunction: callbackTraverseInfo, traverseFilter?: ArchFilterObject): number;
 }
 
+/**
+ * @param coreVariableViewModel - ( *Internal* ) an Architect core variable view model
+ */
 export class ArchBaseVariableSingleton extends ArchBaseVariable {
     // constructor(coreVariableViewModel: any);
     /**
@@ -18369,6 +18440,15 @@ export class ArchState extends ArchBaseMultiActionContainer {
      */
     addVariable(name: string, type: ArchDataType, description?: string): ArchBaseVariable;
     /**
+     * This deletes the supplied variable from the state.  Remember you can call {@link ArchBaseVariable#canDelete}
+     * prior to calling this method to know if the supplied state scoped variable can be deleted, and
+     * {@link ArchBaseVariable#cannotDeleteReason} to find out why it cannot be.
+     * @param archVariable - the state scoped variable you wish to delete.  It must be a variable
+     *                                          declared on this state.
+     * @returns - true if the variable was removed successfully, false otherwise.
+     */
+    removeVariable(archVariable: ArchBaseVariable): boolean;
+    /**
      * Returns the display type name string 'ArchState'.
      */
     readonly displayTypeName: string;
@@ -18441,6 +18521,15 @@ export class ArchTask extends ArchBaseMultiActionContainer {
      * @param [description] - the description for the new variable.
      */
     addVariable(name: string, type: ArchDataType, description?: string): ArchBaseVariable;
+    /**
+     * This deletes the supplied variable from the task.  Remember you can call {@link ArchBaseVariable#canDelete}
+     * prior to calling this method to know if the supplied task scoped variable can be deleted, and
+     * {@link ArchBaseVariable#cannotDeleteReason} to find out why it cannot be.
+     * @param archVariable - the task scoped variable you wish to delete.  It must be a variable
+     *                                          declared on this task.
+     * @returns - true if the variable was removed successfully, false otherwise.
+     */
+    removeVariable(archVariable: ArchBaseVariable): boolean;
     /**
      * Returns the display type name string 'ArchTask'.
      */
@@ -19551,6 +19640,9 @@ export class ArchValueBooleanCollection extends ArchBaseValueCollectionBasic {
     readonly isArchValueBooleanCollection: boolean;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueCard extends ArchBaseValueWithAssignableProperties {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -19918,6 +20010,9 @@ export class ArchValueCard extends ArchBaseValueWithAssignableProperties {
     isFilterMatch(archFilterObject: ArchFilterObject): boolean;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueCardCollection extends ArchBaseValueCollection {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -20274,6 +20369,9 @@ export class ArchValueCardCollection extends ArchBaseValueCollection {
     readonly displayTypeName: 'ArchValueCardCollection';
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueCarousel extends ArchBaseValueWithAssignableProperties {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -22061,6 +22159,9 @@ export class ArchValueLineItem extends ArchBaseValueWithAssignableProperties {
     setLiteralLineItem(listingName: string, listingPrice: number, currencyCode?: string): void;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueLineItemCollection extends ArchBaseValueCollection {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -23181,6 +23282,9 @@ export class ArchValueSettings extends ArchBaseObject {
     allowInvalidExpressionText: boolean;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueShippingOption extends ArchBaseValueWithAssignableProperties {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -23557,6 +23661,9 @@ export class ArchValueShippingOption extends ArchBaseValueWithAssignableProperti
     isFilterMatch(archFilterObject: ArchFilterObject): boolean;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueShippingOptionCollection extends ArchBaseValueCollection {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -24619,6 +24726,9 @@ export class ArchValueWorkitem extends ArchBaseValueSingleton {
     readonly displayTypeName: 'ArchValueWorkitem';
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueWorktypeStatus extends ArchBaseValueSingleton {
     // constructor(coreExpressionViewModel: any);
     /**
@@ -24977,6 +25087,9 @@ export class ArchValueWorktypeStatus extends ArchBaseValueSingleton {
     isFilterMatch(archFilterObject: ArchFilterObject): boolean;
 }
 
+/**
+ * @param coreExpressionViewModel - ( *Internal* ) an Architect core expression view model.
+ */
 export class ArchValueWorktypeStatusCollection extends ArchBaseValueCollection {
     // constructor(coreExpressionViewModel: any);
     /**
