@@ -3248,6 +3248,10 @@ export class ArchFactoryFlows extends ArchBaseFactory {
     /**
      * Searches for a flow with a given name and if found returns a [flow information]{@link ArchFlowInfo} instance for it to the supplied callback function.
      * If createStubInfo is provided and the flow is not found, a stub flow will be created for inbound and secure call flows.
+     * If no flow with the name exists, the promise resolves with undefined and the callback is not called.  If the lookup
+     * itself fails, for example a server, permission, rate limit or network error, the promise rejects with that error
+     * and no stub flow is created.  It also rejects, and creates no stub flow, when several flows match the name only
+     * when case is ignored and none matches it exactly.
      * @param flowName - name of the flow.
      * @param flowType - the flow type.  The string values in {@link ArchEnums#FLOW_TYPES} list valid values.
      * @param [callbackFunction] - a callback function to call if the flow can be found on the server by name.
@@ -4091,6 +4095,25 @@ export class ArchAsyncTracker extends ArchBaseObject {
 declare type callbackArchLoggingHook = (logInfo: any) => boolean;
 
 /**
+ * The type definition for the information passed to the callback set with {@link ArchLogging#setRateLimitedCallback}.
+ * @property waitMs - how long, in milliseconds, Architect Scripting holds back its network requests for this pause.
+ *                         This is the retry-after value the service returned plus one second, or 60 seconds when
+ *                         the response had no usable retry-after header.
+ * @property startedAt - when the pause started.
+ */
+declare type ArchRateLimitedInfo = {
+    waitMs: number;
+    startedAt: Date;
+};
+
+/**
+ * This callback function type is invoked by Architect Scripting once each time its network request queue pauses
+ * because a request was rate limited ( HTTP 429 ), when set with the {@link ArchLogging#setRateLimitedCallback} method.
+ * @param info - how long the pause lasts and when it started.
+ */
+declare type callbackArchRateLimited = (info: ArchRateLimitedInfo) => void;
+
+/**
  * The singleton ArchLogging instance that is used for logging with Architect Scripting.
  */
 export class ArchLogging {
@@ -4164,6 +4187,23 @@ export class ArchLogging {
      * @param loggingCallback - a callback method to receive information about what is going to be logged.
      */
     setLoggingCallback(loggingCallback: callbackArchLoggingHook): void;
+    /**
+     * A method where you can pass in a callback function that will get called each time Architect Scripting pauses
+     * its network requests because a request was rate limited ( HTTP 429 ).  The callback is called once per pause,
+     * when the pause starts, with the same wait the request queue uses.  This lets a script that makes its own
+     * Genesys Cloud API calls with the same auth token hold them back for the same period.  The pause holds back
+     * only requests Architect Scripting has not sent yet; requests already in flight are not stopped, and calls the
+     * script makes itself are not held back by Architect Scripting.  Architect Scripting
+     * still logs its usual rate limited notes.  An exception thrown by the callback is logged and does not affect
+     * the request queue or the session.  Pass undefined or null to remove a callback that was set earlier.
+     * The callback is shared by every session in the process and stays set until it is replaced or removed, so
+     * it is still called after a session ends.  It is not called when a request has used up its retries and gets
+     * a final 429 that starts no pause; that request fails with the 429 error instead.
+     * @param [rateLimitedCallback] - a callback method to receive information about each
+     *                                                               rate limit pause, or undefined or null to remove
+     *                                                               the callback.
+     */
+    setRateLimitedCallback(rateLimitedCallback?: callbackArchRateLimited | null): void;
 }
 
 /**
@@ -12763,7 +12803,9 @@ export class ArchBaseFlow extends ArchBaseCoreObjectWithId {
      */
     checkInAsync(ensureSearchable?: boolean): Promise<ArchBaseFlow | undefined>;
     /**
-     * Creates a new flow on the server and saves its configuration
+     * Creates a new flow on the server and saves its configuration.
+     * An existing flow of the same type with this flow's name is deleted first.  If several flows of that type match
+     * the name only when case is ignored and none matches it exactly, the promise rejects and no flow is deleted or created.
      * @returns - On your promise's then handler, the first parameter passed to the then function will be this
      * flow instance.
      */
@@ -12917,6 +12959,7 @@ export class ArchBaseFlow extends ArchBaseCoreObjectWithId {
     debugPublishAsync(): Promise<ArchBaseFlow>;
     /**
      * Save the current flow configuration, creating the flow if needed.
+     * Creating the flow works as {@link ArchBaseFlow#createAsync} does, so it rejects in the same cases.
      * @returns - On your promise's then handler, the first parameter passed to the then function will be this
      * flow instance.
      */
